@@ -177,9 +177,10 @@ private fun MelonPocketScreen(context: Context) {
                     Text("Süre: ${formatTime(durationMs)}")
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = {
+                            val previewUri = selectedUri ?: return@Button
                             try {
                                 player?.release()
-                                player = MediaPlayer.create(context, selectedUri)
+                                player = MediaPlayer.create(context, previewUri)
                                 player?.start()
                                 status = "Önizleme oynatılıyor."
                             } catch (e: Exception) {
